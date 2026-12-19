@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-night-900 font-sans text-white/85 antialiased;
+  }
+  h1, h2, h3, h4 { @apply font-display text-white; }
+  :focus-visible { outline: 2px solid theme('colors.gold.400'); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: theme('colors.hotpink.500'); color: white; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .section { @apply py-16 sm:py-24; }
+
+  .gold-text {
+    background: linear-gradient(135deg, #fff0a8 0%, #fcca37 45%, #c8901b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .gold-bg { background: linear-gradient(135deg, #fff0a8 0%, #fcca37 45%, #d9a021 100%); }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-display text-[0.95rem] font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-gold { @apply gold-bg text-night-950 hover:brightness-110; }
+  .btn-pink { @apply bg-hotpink-500 text-white hover:bg-hotpink-400; }
+  .btn-outline { @apply border border-gold-400/50 text-gold-300 hover:border-gold-300 hover:bg-gold-400/10; }
+  .btn-ghost { @apply border border-white/20 text-white hover:bg-white/10; }
+
+  .field {
+    @apply w-full rounded-xl border border-white/15 bg-night-800 px-4 py-3 text-white placeholder:text-white/40 focus:border-gold-400 focus:outline-none;
+  }
+  .chip {
+    @apply rounded-full border border-white/20 px-4 py-2 text-sm font-medium text-white/80 transition-colors hover:border-gold-300 hover:text-white;
+  }
+  .chip[aria-pressed='true'], .chip[aria-checked='true'] {
+    @apply border-gold-400 bg-gold-400 text-night-950;
+  }
+
+  /* nod to the ribbon on the flyer */
+  .ribbon {
+    clip-path: polygon(0 0, 100% 0, 97% 50%, 100% 100%, 0 100%, 3% 50%);
+  }
+}
+
+dialog.sheet {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  max-width: 100vw;
+  max-height: 100dvh;
+  margin: auto;
+  overflow: visible;
+}
+dialog.sheet::backdrop { background: rgba(6, 2, 10, 0.82); backdrop-filter: blur(3px); }
+
+details.faq > summary { list-style: none; cursor: pointer; }
+details.faq > summary::-webkit-details-marker { display: none; }
+details.faq[open] .faq-plus { transform: rotate(45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
